@@ -1,53 +1,45 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Réservation — FC KOORAWAVE</title>
+    <title>TicketMatch — FC KOORAWAVE</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-
 <body class="bg-gray-100 font-sans">
-
 
     <nav class="bg-green-600 text-white px-6 py-4">
         <div class="max-w-4xl mx-auto flex items-center justify-between">
             <span class="text-xl font-bold">TicketMatch</span>
-
             <button id="burger" class="md:hidden focus:outline-none">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
-
             <ul id="nav-links" class="hidden md:flex gap-6 text-sm font-medium">
-                <li><a href="#" class="hover:text-green-200">Accueil</a></li>
-                <li><a href="#" class="hover:text-green-200">Matchs</a></li>
-                <li><a href="#" class="hover:text-green-200">Mes Réservations</a></li>
+                <li><a href="index.html" class="hover:text-green-200">Accueil</a></li>
+                <li><a href="matchs.html" class="hover:text-green-200">Matchs</a></li>
+                <li><a href="#section-formulaire" class="hover:text-green-200">Mes Réservations</a></li>
             </ul>
         </div>
-
         <ul id="mobile-menu" class="hidden md:hidden mt-3 flex-col gap-3 text-sm font-medium px-2">
-            <li><a href="#" class="block hover:text-green-200">Accueil</a></li>
-            <li><a href="#" class="block hover:text-green-200">Matchs</a></li>
-            <li><a href="#" class="block hover:text-green-200">Mes Réservations</a></li>
+            <li><a href="index.html" class="block hover:text-green-200">Accueil</a></li>
+            <li><a href="matchs.html" class="block hover:text-green-200">Matchs</a></li>
+            <li><a href="#section-formulaire" class="block hover:text-green-200">Mes Réservations</a></li>
         </ul>
     </nav>
 
     <main class="max-w-4xl mx-auto px-4 py-8 flex flex-col gap-6">
 
-        <div class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
-            <h2 class="text-lg font-semibold mb-3">Prochain match</h2>
-            <p class="text-gray-700">FC KOORAWAVE vs Adversaire</p>
-            <p class="text-gray-500 text-sm">Date et heure : 22/03/2025 à 20h00</p>
-            <p class="text-gray-500 text-sm">Stade : Stade Mohammed V</p>
-        </div>
+        <section class="bg-white rounded-lg shadow p-6 border-l-4 border-red-500">
+            <h2 class="text-lg font-semibold mb-2">À propos du club</h2>
+            <p class="text-gray-600 text-sm">Le FC KOORAWAVE est un club de football.</p>
+        </section>
 
-        <div class="bg-white rounded-lg shadow p-6">
+        <section id="section-formulaire" class="bg-white rounded-lg shadow p-6">
             <h2 class="text-lg font-semibold mb-5">Réservation de ticket</h2>
 
-            <form action="#" method="post" class="flex flex-col gap-4">
+            <form id="form-reservation" action="#" method="post" class="flex flex-col gap-4">
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -73,21 +65,18 @@
                     <select id="match" name="match" required
                         class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
                         <option value="">-- Choisissez un match --</option>
-                        <option value="match1">FC KOORAWAVE vs Raja Club — 15/03/2025</option>
-                        <option value="match2">FC KOORAWAVE vs Wydad AC — 22/03/2025</option>
-                        <option value="match3">FC KOORAWAVE vs AS FAR — 05/04/2025</option>
+                        <option value="1">FC KOORAWAVE vs Raja Club — 15/03/2025</option>
+                        <option value="2">FC KOORAWAVE vs Wydad AC — 22/03/2025</option>
+                        <option value="3">FC KOORAWAVE vs AS FAR — 05/04/2025</option>
                     </select>
                 </div>
 
                 <fieldset class="border border-gray-300 rounded p-3">
                     <legend class="text-sm text-gray-600 px-1">Catégorie de place *</legend>
                     <div class="flex gap-6 mt-2 text-sm text-gray-700">
-                        <label><input type="radio" id="tribune" name="categorie" value="tribune" required
-                                class="mr-1" />Tribune</label>
-                        <label><input type="radio" id="virage" name="categorie" value="virage"
-                                class="mr-1" />Virage</label>
-                        <label><input type="radio" id="pelouse" name="categorie" value="pelouse"
-                                class="mr-1" />Pelouse</label>
+                        <label><input type="radio" id="tribune" name="categorie" value="tribune" required class="mr-1" />Tribune</label>
+                        <label><input type="radio" id="virage" name="categorie" value="virage" class="mr-1" />Virage</label>
+                        <label><input type="radio" id="pelouse" name="categorie" value="pelouse" class="mr-1" />Pelouse</label>
                     </div>
                 </fieldset>
 
@@ -103,12 +92,10 @@
                         class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400"></textarea>
                 </div>
 
-
                 <div class="flex items-center gap-2 text-sm text-gray-700">
                     <input type="checkbox" id="conditions" name="conditions" required class="w-4 h-4" />
                     <label for="conditions">J'accepte les conditions générales *</label>
                 </div>
-
 
                 <div>
                     <button type="submit"
@@ -118,13 +105,14 @@
                 </div>
 
             </form>
-        </div>
+        </section>
 
     </main>
 
     <footer class="text-center bg-gray-800 text-gray-200 py-4 text-sm mt-8">
         © 2025 FC KOORAWAVE — Tous droits réservés
     </footer>
-</body>
+    <script src="app.js"></script>
 
+</body>
 </html>

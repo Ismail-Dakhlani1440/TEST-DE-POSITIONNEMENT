@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matchs — FC KOORAWAVE</title>
+    <script defer src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-green-600 text-white px-6 py-4">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <span class="text-xl font-bold">TicketMatch</span>
+            <button id="burger" class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <ul class="hidden md:flex gap-6 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-green-200">Accueil</a></li>
+                <li><a href="matchs.html" class="underline">Matchs</a></li>
+                <li><a href="index.html#section-formulaire" class="hover:text-green-200">Mes Réservations</a></li>
+            </ul>
+        </div>
+        <ul id="mobile-menu" class="hidden md:hidden mt-3 flex-col gap-3 text-sm font-medium px-2">
+            <li><a href="index.html" class="block hover:text-green-200">Accueil</a></li>
+            <li><a href="matchs.html" class="block underline">Matchs</a></li>
+            <li><a href="index.html#section-formulaire" class="block hover:text-green-200">Mes Réservations</a></li>
+        </ul>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold mb-6">Tous les matchs</h1>
+        <div id="matchs-container" class="flex flex-col gap-4"></div>
+    </main>
+
+    <footer class="text-center bg-gray-800 text-gray-200 py-4 text-sm mt-8">
+        © 2025 FC KOORAWAVE — Tous droits réservés
+    </footer>
+
+    <script src="matchs.js"></script>
+    
+</body>
+</html>
