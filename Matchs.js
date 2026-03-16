@@ -1,3 +1,6 @@
+let matchsData = [];
+let nombreReservations = 0;
+
 function init() {
     chargerMatchs();
     attachEventListeners();
@@ -6,8 +9,35 @@ function init() {
 function chargerMatchs() {
     fetch('Matchs.json')
         .then(function(response) { return response.json(); })
-        .then(function(matchs) { afficherMatchs(matchs); })
+        .then(function(matchs) {
+            matchsData = matchs;
+            afficherMatchs(matchs);
+        })
         .catch(function(error) { afficherErreur(); console.error(error); });
+}
+
+function getMatchById(id) {
+    return matchsData.find(function(match) {
+        return match.id === id;
+    });
+}
+
+function getMatchesSortedByPrice(categorie) {
+    return [...matchsData].sort(function(a, b) {
+        return a.prix[categorie] - b.prix[categorie];
+    });
+}
+
+function getTotalRevenue(reservations) {
+    return reservations.reduce(function(total, reservation) {
+        const match = getMatchById(Number(reservation.matchId));
+        const prixUnitaire = match.prix[reservation.categorie];
+        return total + prixUnitaire * reservation.nbTickets;
+    }, 0);
+}
+
+function formatMatchInfo(match) {
+    return `${match.equipe1} vs ${match.equipe2} — ${match.date} à ${match.heure} — ${match.stade}`;
 }
 
 function afficherMatchs(matchs) {
@@ -23,23 +53,11 @@ function creerCarteMatch(match) {
 
     const titre = document.createElement('h3');
     titre.className = 'text-base font-semibold text-gray-800 mb-2';
-    titre.textContent = match.equipe1 + ' vs ' + match.equipe2;
-
-    const date = document.createElement('p');
-    date.className = 'text-sm text-gray-500';
-    date.textContent = 'Date : ' + match.date;
-
-    const heure = document.createElement('p');
-    heure.className = 'text-sm text-gray-500';
-    heure.textContent = 'Heure : ' + match.heure;
-
-    const stade = document.createElement('p');
-    stade.className = 'text-sm text-gray-500 mb-3';
-    stade.textContent = 'Stade : ' + match.stade;
+    titre.textContent = formatMatchInfo(match);
 
     const prix = document.createElement('p');
     prix.className = 'text-sm text-gray-600 mb-4';
-    prix.textContent = 'Prix — Tribune : ' + match.prix.tribune + ' MAD | Virage : ' + match.prix.virage + ' MAD | Pelouse : ' + match.prix.pelouse + ' MAD';
+    prix.textContent = `Prix — Tribune : ${match.prix.tribune} MAD | Virage : ${match.prix.virage} MAD | Pelouse : ${match.prix.pelouse} MAD`;
 
     const bouton = document.createElement('button');
     bouton.className = 'bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-5 py-2 rounded';
@@ -47,9 +65,6 @@ function creerCarteMatch(match) {
     bouton.dataset.matchId = match.id;
 
     card.appendChild(titre);
-    card.appendChild(date);
-    card.appendChild(heure);
-    card.appendChild(stade);
     card.appendChild(prix);
     card.appendChild(bouton);
 
@@ -58,6 +73,20 @@ function creerCarteMatch(match) {
 
 function afficherErreur() {
     document.getElementById('matchs-container').innerHTML = '<p class="text-red-500 text-sm">Erreur lors du chargement des matchs.</p>';
+}
+
+function incrementerCompteur() {
+    nombreReservations++;
+    document.getElementById('compteur').textContent = nombreReservations;
+}
+
+function preselectDepuisURL() {
+    const params = new URLSearchParams(window.location.search);
+    const matchId = params.get('match');
+    if (matchId) {
+        document.getElementById('match').value = matchId;
+        document.getElementById('section-formulaire').scrollIntoView({ behavior: 'smooth' });
+    }
 }
 
 function attachEventListeners() {
